@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #101010;
+  --color-surface: #181818;
+  --color-card: #202020;
+  --color-ivory: #f4f0e8;
+  --color-muted: #a5a098;
+  --color-amber: #d6a45b;
+  --color-line: #303030;
+  --color-line-soft: #262626;
+
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #101010;
+    color: #f4f0e8;
+  }
+
+  body {
+    background-color: #101010;
+    color: #f4f0e8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(214, 164, 91, 0.3);
+    color: #f4f0e8;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #d6a45b;
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d6a45b;
+  }
+
+  .display-serif {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+
+  .hairline {
+    border-color: #303030;
+  }
+
+  .panel {
+    background-color: #181818;
+    border: 1px solid #303030;
+  }
+
+  .card-surface {
+    background-color: #202020;
+    border: 1px solid #303030;
+  }
+
+  .image-vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(16, 16, 16, 0.92) 0%,
+      rgba(16, 16, 16, 0.2) 48%,
+      rgba(16, 16, 16, 0.05) 100%
+    );
+    pointer-events: none;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      rgba(244, 240, 232, 0.045) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 4px 4px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-subtle::-webkit-scrollbar-track {
+    background: #181818;
+  }
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background: #303030;
+  }
+  .scrollbar-subtle::-webkit-scrollbar-thumb:hover {
+    background: #4a4a4a;
+  }
+}
+
+@keyframes fw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fw-fade-up 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
